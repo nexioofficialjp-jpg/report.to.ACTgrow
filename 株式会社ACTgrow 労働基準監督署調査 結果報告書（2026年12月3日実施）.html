@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>株式会社ACTgrow 労働基準監督署調査 結果報告書（2026年12月3日実施）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    /*
+     * Design decisions:
+     * Utilitarian · Labor Compliance & HR Ops Brief
+     * Hero: Answer-first compact headline + deck + open 4-col metadata strip
+     * Section order: 4-issue matrix & SVG map -> Timekeeping & overtime SVG comparison -> Wage/contract revision table -> Break & training 2-col split -> 7-step action plan table & reporting pull-quote
+     * Fonts: Noto Sans JP (display/body/callouts) + IBM Plex Mono (table headers, SVG axis/ticks, inline metrics)
+     * Palette: Crisp white (#FFFFFF), ink (#111827), ink2 (#374151), mute (#4B5563), hair (#D1D5DB), accent cobalt (#2563EB / text #1E3A8A), accent-2 crimson (#DC2626 / text #991B1B)
+     * Image radius: 0px (no raster photos; pure SVG data/structure diagrams)
+     * Emphasis moment: Answer-first hero headline & 4-issue status overview
+     * Signature element: Before/After overtime visibility & threshold SVG diagram
+     * Chart types: 1) Risk-to-evidence structural matrix SVG, 2) Current vs. Target overtime threshold bar/zone SVG
+     */
+
+    :root {
+      --paper: #FFFFFF;
+      --ink: #111827;
+      --ink2: #374151;
+      --mute: #4B5563;
+      --hair: #D1D5DB;
+      --accent: #2563EB;
+      --accent-text: #1E3A8A;
+      --accent-2: #DC2626;
+      --accent-2-text: #991B1B;
+      --band: #F3F4F6;
+      --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+      --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.75;
+      padding: 64px clamp(24px, 10.4vw, 112px) 92px;
+    }
+
+    /* Typography */
+    h1 {
+      font-size: clamp(32px, 4.2vw, 48px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      margin: 0 0 20px;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    h2 {
+      font-size: clamp(24px, 2.6vw, 30px);
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      margin: 0 0 18px;
+      color: var(--ink);
+      text-wrap: pretty;
+    }
+
+    h3 {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+
+    p {
+      font-size: 16px;
+      color: var(--ink2);
+      margin: 0 0 16px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .measure {
+      max-width: 68ch;
+    }
+
+    .deck {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--ink2);
+      max-width: 68ch;
+      margin: 0 0 32px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .accent-txt {
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .alert-txt {
+      color: var(--accent-2-text);
+      font-weight: 700;
+    }
+
+    /* Grid & Layout */
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .span-12 { grid-column: 1 / -1; }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+
+    .sec {
+      margin-top: 68px;
+      padding-top: 32px;
+      border-top: 1px solid var(--hair);
+    }
+
+    /* Open Metadata Strip */
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      padding: 20px 0;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--mute);
+    }
+
+    .meta-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .meta-sub {
+      font-size: 13px;
+      color: var(--mute);
+      line-height: 1.45;
+    }
+
+    /* Figures & SVGs */
+    figure {
+      margin: 32px 0;
+      padding: 0;
+    }
+
+    .fig-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 0 0 14px;
+      text-wrap: pretty;
+    }
+
+    figcaption {
+      font-size: 13px;
+      color: var(--mute);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    svg.chart {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    svg.chart .hover-group {
+      transition: opacity 0.15s ease;
+    }
+
+    svg.chart:hover .hover-group {
+      opacity: 0.45;
+    }
+
+    svg.chart .hover-group:hover {
+      opacity: 1;
+    }
+
+    /* Open Tables (max 3, zero zebra stripes, zero borders on wrapper) */
+    .table-wrap {
+      overflow: visible;
+      margin: 28px 0 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mute);
+      padding: 10px 14px 10px 0;
+      border-bottom: 2px solid var(--ink);
+      vertical-align: bottom;
+      white-space: nowrap;
+    }
+
+    tbody td {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--ink2);
+      padding: 14px 14px 14px 0;
+      border-bottom: 1px solid var(--hair);
+      vertical-align: top;
+    }
+
+    tbody td:first-child {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .num-cell {
+      font-family: var(--font-mono);
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Ranked / Numbered Lists without flex/grid collisions */
+    ol.step-list {
+      list-style: none;
+      counter-reset: step-cnt;
+      margin: 20px 0 0;
+      padding: 0;
+    }
+
+    ol.step-list li {
+      counter-increment: step-cnt;
+      position: relative;
+      padding: 0 0 16px 38px;
+      font-size: 15px;
+      color: var(--ink2);
+      line-height: 1.65;
+    }
+
+    ol.step-list li::before {
+      content: counter(step-cnt, decimal-leading-zero);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-text);
+      position: absolute;
+      left: 0;
+      top: 2px;
+    }
+
+    ul.clean-list {
+      margin: 14px 0 0;
+      padding-left: 20px;
+    }
+
+    ul.clean-list li {
+      font-size: 15px;
+      color: var(--ink2);
+      margin-bottom: 10px;
+      line-height: 1.65;
+    }
+
+    /* Full-Bleed Band (max 1) */
+    .full-band {
+      margin: 68px calc(clamp(24px, 10.4vw, 112px) * -1) 0;
+      padding: 44px clamp(24px, 10.4vw, 112px);
+      background-color: var(--band);
+      border-top: 1px solid var(--hair);
+      border-bottom: 1px solid var(--hair);
+    }
+
+    /* Pull Quote / Reporting Rule Callout */
+    .callout-quote {
+      margin: 36px 0 0;
+      padding: 20px 0 20px 24px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .callout-quote p {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--ink);
+      margin: 0 0 8px;
+      text-wrap: pretty;
+    }
+
+    .callout-quote .callout-sub {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--mute);
+      margin: 0;
+    }
+
+    /* 2-col open columns with top hairline */
+    .col-rule {
+      padding-top: 16px;
+      border-top: 1px solid var(--hair);
+    }
+
+    @media (max-width: 900px) {
+      .meta-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .span-4, .span-5, .span-6, .span-7, .span-8 {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 40px 20px 64px;
+      }
+      .full-band {
+        margin: 52px -20px 0;
+        padding: 36px 20px;
+      }
+      .meta-strip {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      table {
+        min-width: 600px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO: Answer-First Opening -->
+  <header>
+    <h1>実残業時間の可視化と、歩合給・労働条件書面の整合が最優先</h1>
+    <p class="deck">
+      2026年12月3日に実施された株式会社ACTgrow（青木島事業場ほか・美容室運営）への労働基準監督署調査の要点報告です。健康診断と有給休暇は問題なしと確認された一方、勤怠システムの残業非表示、歩合給・時間外手当の規定漏れ、休憩時間の実効確保の4領域で改善と客観的資料による報告が求められています。
+    </p>
+
+    <div class="meta-strip">
+      <div class="meta-item">
+        <span class="meta-label">調査実施日時</span>
+        <span class="meta-value"><span class="mono">2026-12-03</span> 13:30〜</span>
+        <span class="meta-sub">所要約70分・関係者立会い</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">対象企業・事業場</span>
+        <span class="meta-value">株式会社ACTgrow</span>
+        <span class="meta-sub">美容室運営（青木島事業場ほか／36協定は本社一括届出）</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">営業・勤務実態</span>
+        <span class="meta-value">9:00〜20:00 シフト制</span>
+        <span class="meta-sub">週起算日：日曜／繁忙期：3・7・8・10月／常時夜勤なし</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">問題なしと確認された領域</span>
+        <span class="meta-value accent-txt">健康診断・有給休暇・練習</span>
+        <span class="meta-sub">健診・有給は良好。練習はアシスタントのみ勤務時間内に実施</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: 4 Issues Overview -->
+  <section class="sec">
+    <div class="grid-12">
+      <div class="span-12">
+        <h2>労基署が指摘した4つの課題と法的リスク</h2>
+        <p class="measure">
+          今回の調査では、美容室特有の「スマートフォン打刻」「売上連動の歩合給」「予約・来店対応と並行する休憩運用」と、現行の労務書面・勤怠システム設定との間に生じているギャップが重点的に確認されました。特に、勤怠システム上で1日10時間勤務しても8時間で処理され残業時間が表示されない仕組みは、固定残業代の超過支給漏れや36協定違反に直結する最重要課題です。
+        </p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="fig-title">4つの指摘領域はすべて「勤怠・賃金の客観的裏付け」の不足に集約される</div>
+      <svg class="chart" viewBox="0 0 700 390" role="img" aria-label="4つの指摘領域と法的リスク・必要根拠資料の構造図">
+        <defs>
+          <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563EB"/>
+          </marker>
+          <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#DC2626"/>
+          </marker>
+        </defs>
+
+        <!-- Column Headers -->
+        <text x="16" y="24" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#4B5563">指摘領域（優先度）</text>
+        <text x="260" y="24" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#4B5563">潜在的な法的リスク</text>
+        <text x="500" y="24" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#4B5563">報告に必要な客観資料</text>
+        <line x1="16" y1="36" x2="684" y2="36" stroke="#111827" stroke-width="1.5"/>
+
+        <!-- Row 1: Highest Priority -->
+        <g class="hover-group">
+          <title>最優先：勤怠・残業時間の非表示による固定残業超過と36協定上限確認漏れ</title>
+          <rect x="16" y="54" width="208" height="64" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+          <text x="28" y="79" font-size="14" font-weight="700" fill="#991B1B">1. 勤怠・残業の把握漏れ</text>
+          <text x="28" y="101" font-size="13" fill="#374151">10h勤務→8h処理／打刻不統一</text>
+
+          <line x1="224" y1="86" x2="252" y2="86" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+          <rect x="260" y="54" width="204" height="64" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+          <text x="272" y="79" font-size="14" font-weight="700" fill="#111827">未払残業・36協定違反</text>
+          <text x="272" y="101" font-size="13" fill="#4B5563">45h超過・60h超50%割増漏れ</text>
+
+          <line x1="464" y1="86" x2="492" y2="86" stroke="#DC2626" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+          <rect x="500" y="54" width="184" height="64" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+          <text x="512" y="79" font-size="14" font-weight="700" fill="#111827">残業表示済み勤怠データ</text>
+          <text x="512" y="101" font-size="13" fill="#4B5563">勤務表・賃金台帳・36明細</text>
+        </g>
+
+        <!-- Row 2 -->
+        <g class="hover-group">
+          <title>高優先：歩合給・材料手当の実態と労働条件通知書・就業規則の齟齬</title>
+          <rect x="16" y="138" width="208" height="64" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="28" y="163" font-size="14" font-weight="700" fill="#1E3A8A">2. 歩合給・材料手当の規定</text>
+          <text x="28" y="185" font-size="13" fill="#374151">フリー30%・指名40%が未記載</text>
+
+          <line x1="224" y1="170" x2="252" y2="170" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+          <rect x="260" y="138" width="204" height="64" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+          <text x="272" y="163" font-size="14" font-weight="700" fill="#111827">賃金算定根拠の不明確</text>
+          <text x="272" y="185" font-size="13" fill="#4B5563">書面条件と実支給の食い違い</text>
+
+          <line x1="464" y1="170" x2="492" y2="170" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+          <rect x="500" y="138" width="184" height="64" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+          <text x="512" y="163" font-size="14" font-weight="700" fill="#111827">改訂版通知書・歩合別紙</text>
+          <text x="512" y="185" font-size="13" fill="#4B5563">基本給との優劣ルール明記</text>
+        </g>
+
+        <!-- Row 3 -->
+        <g class="hover-group">
+          <title>高優先：時間外手当計算方法および業務・就業場所の変更範囲の記載漏れ</title>
+          <rect x="16" y="222" width="208" height="64" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+          <text x="28" y="247" font-size="14" font-weight="700" fill="#1E3A8A">3. 法定記載事項の漏れ</text>
+          <text x="28" y="269" font-size="13" fill="#374151">割増計算式・変更範囲の不足</text>
+
+          <line x1="224" y1="254" x2="252" y2="254" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+          <rect x="260" y="222" width="204" height="64" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+          <text x="272" y="247" font-size="14" font-weight="700" fill="#111827">労基法15条・改正法違反</text>
+          <text x="272" y="269" font-size="13" fill="#4B5563">労働条件明示義務の不履行</text>
+
+          <line x1="464" y1="254" x2="492" y2="254" stroke="#2563EB" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+          <rect x="500" y="222" width="184" height="64" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+          <text x="512" y="247" font-size="14" font-weight="700" fill="#111827">改訂版 労働条件通知書</text>
+          <text x="512" y="269" font-size="13" fill="#4B5563">就業規則・賃金規程の写し</text>
+        </g>
+
+        <!-- Row 4 -->
+        <g class="hover-group">
+          <title>運用改善：休憩時間中の電話・飛び込み客対応による手待ち時間化リスク</title>
+          <rect x="16" y="306" width="208" height="64" fill="#F9FAFB" stroke="#4B5563" stroke-width="1.5"/>
+          <text x="28" y="331" font-size="14" font-weight="700" fill="#111827">4. 休憩時間の運用実態</text>
+          <text x="28" y="353" font-size="13" fill="#374151">休憩中の電話・飛び込み対応</text>
+
+          <line x1="224" y1="338" x2="252" y2="338" stroke="#4B5563" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+          <rect x="260" y="306" width="204" height="64" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+          <text x="272" y="331" font-size="14" font-weight="700" fill="#111827">休憩未取得（手待ち認定）</text>
+          <text x="272" y="353" font-size="13" fill="#4B5563">自由利用原則の不充足</text>
+
+          <line x1="464" y1="338" x2="492" y2="338" stroke="#4B5563" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+
+          <rect x="500" y="306" width="184" height="64" fill="#FFFFFF" stroke="#111827" stroke-width="1"/>
+          <text x="512" y="331" font-size="14" font-weight="700" fill="#111827">シフト表・周知ルール</text>
+          <text x="512" y="353" font-size="13" fill="#4B5563">交代制休憩の事前設定記録</text>
+        </g>
+      </svg>
+      <figcaption>2026年12月3日の労基署調査における指摘内容と改善報告の対応関係。各領域にカーソルを合わせると関連ラインが強調されます。</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>指摘領域</th>
+            <th>調査で確認された現状</th>
+            <th>関係者への影響</th>
+            <th>成功の目安（ゴール）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="alert-txt">1. 勤怠・残業管理</span></td>
+            <td>スマホ打刻のタイミングが職場外や帰宅後・翌朝になる例があり事後修正を実施。システム上1日10時間勤務でも8時間処理され残業時間が表示されない。</td>
+            <td>勤怠管理担当者・従業員・事業者</td>
+            <td>実労働・残業時間をシステム上で確認でき、固定残業超過や36協定上限を継続監視できる状態。</td>
+          </tr>
+          <tr>
+            <td>2. 歩合給・材料手当</td>
+            <td>フリー30%・指名40%・物販歩合や材料手当が運用されているが、通知書や就業規則に計算方法や基本給との優劣ルールが未記載。賃金台帳と契約書に齟齬がある例も確認。</td>
+            <td>歩合対象従業員・給与計算担当者・事業者</td>
+            <td>改訂後の就業規則（または別紙）と労働条件通知書により、支給ルールを客観的に確認できる状態。</td>
+          </tr>
+          <tr>
+            <td>3. 法定記載事項</td>
+            <td>時間外労働手当の計算方法（60時間超50%割増含む）の記載漏れ。業務・就業場所の変更範囲が「将来的に変更する場合あり」のみに留まっている。</td>
+            <td>全従業員・労務管理担当者</td>
+            <td>法改正に対応した計算式と具体的な変更範囲が通知書・規程へ明記され、従業員へ再交付された状態。</td>
+          </tr>
+          <tr>
+            <td>4. 休憩時間の確保</td>
+            <td>予約管理システムに休憩を登録しているが、急な来店や電話対応が発生し完全に解放されない。予約空き時間と休憩の区別について現場からも疑問あり。</td>
+            <td>現場従業員・店舗管理者</td>
+            <td>シフト作成時に交代制休憩を事前設定し、休憩中は電話・接客を求めないルールが現場へ浸透した状態。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Timekeeping & Overtime -->
+  <section class="sec">
+    <div class="grid-12">
+      <div class="span-12">
+        <h2>「8時間丸め処理」を解消し、45時間・60時間の基準線を管理する</h2>
+        <p class="measure">
+          調査で最も時間を割いて確認されたのが、勤怠管理システム（「ネットde就業」）のデータ表示と固定残業代の関係です。現状は固定残業代を支給して上限内に収める方針をとっているものの、システム上で残業時間が転記・表示されないため、実際に月45時間の固定残業枠や36協定上限を超えていないかを客観的に証明できません。また、退勤打刻忘れによる翌朝打刻を管理者が手修正する運用では、元データ（生打刻）の根拠が失われる点も課題とされました。
+        </p>
+      </div>
+    </div>
+
+    <figure>
+      <div class="fig-title">生打刻を保持したまま実残業を表示すれば、45時間上限と60時間割増ラインを確実に管理できる</div>
+      <svg class="chart" viewBox="0 0 700 380" role="img" aria-label="現状の8時間丸め処理と是正後の残業可視化・基準線管理の比較図">
+        <!-- Grid / Axis -->
+        <text x="16" y="24" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#4B5563">月間残業時間の管理基準（時間／月）</text>
+
+        <!-- Horizontal scale: x=170 (0h) to x=650 (70h) -> 1h = 6.857px -->
+        <!-- 0h: 170, 20h: 307, 45h: 478.6, 60h: 581.4, 70h: 650 -->
+        <line x1="170" y1="48" x2="170" y2="300" stroke="#D1D5DB" stroke-width="1"/>
+        <line x1="307" y1="48" x2="307" y2="300" stroke="#E5E7EB" stroke-width="1"/>
+        <line x1="479" y1="44" x2="479" y2="308" stroke="#2563EB" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="581" y1="44" x2="581" y2="308" stroke="#DC2626" stroke-width="2" stroke-dasharray="5 4"/>
+
+        <!-- Threshold Labels -->
+        <text x="479" y="38" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#1E3A8A">45h（固定残業／36原則上限）</text>
+        <text x="581" y="328" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#991B1B">60h（割増率50%適用ライン）</text>
+
+        <!-- Row 1: Current State -->
+        <g class="hover-group">
+          <title>現状：1日10時間勤務しても8時間で処理され、残業時間がシステム表示されないため超過が不可視</title>
+          <text x="16" y="96" font-size="14" font-weight="700" fill="#111827">現状のシステム表示</text>
+          <text x="16" y="116" font-size="13" fill="#4B5563">10h勤務→8h丸め処理</text>
+
+          <!-- Invisible / masked bar -->
+          <rect x="170" y="76" width="380" height="44" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="186" y="103" font-size="14" font-weight="700" fill="#4B5563">残業時間「0h / 非表示」として処理</text>
+          <text x="562" y="103" font-size="13" font-weight="700" fill="#991B1B">超過リスク不明</text>
+        </g>
+
+        <!-- Row 2: Target Normal -->
+        <g class="hover-group">
+          <title>是正後（通常管理）：実残業を表示し、45時間以内に収まっていることを客観証明</title>
+          <text x="16" y="176" font-size="14" font-weight="700" fill="#1E3A8A">是正後（適正範囲）</text>
+          <text x="16" y="196" font-size="13" fill="#4B5563">例：実残業42h／45h枠内</text>
+
+          <rect x="170" y="156" width="288" height="44" fill="#2563EB"/>
+          <text x="184" y="183" font-size="14" font-weight="700" fill="#FFFFFF">実残業 42h（固定残業45h枠内）</text>
+          <text x="490" y="183" font-size="13" font-weight="700" fill="#1E3A8A">適法性を証明可能</text>
+        </g>
+
+        <!-- Row 3: Target Alert / Over 45h & 60h -->
+        <g class="hover-group">
+          <title>是正後（超過アラート）：45時間超過時は差額支給・シフト調整、60時間超は50%割増で算定</title>
+          <text x="16" y="256" font-size="14" font-weight="700" fill="#991B1B">是正後（超過検知）</text>
+          <text x="16" y="276" font-size="13" fill="#4B5563">上限接近でアラート・精算</text>
+
+          <rect x="170" y="236" width="309" height="44" fill="#93C5FD"/>
+          <rect x="479" y="236" width="102" height="44" fill="#F59E0B"/>
+          <rect x="581" y="236" width="54" height="44" fill="#DC2626"/>
+          <text x="184" y="263" font-size="13" font-weight="700" fill="#1E3A8A">固定残業枠（〜45h）</text>
+          <text x="488" y="263" font-size="13" font-weight="700" fill="#111827">25%差額</text>
+          <text x="588" y="263" font-size="13" font-weight="700" fill="#FFFFFF">50%</text>
+        </g>
+
+        <!-- Bottom Axis Ticks -->
+        <line x1="170" y1="300" x2="650" y2="300" stroke="#111827" stroke-width="1.5"/>
+        <text x="170" y="320" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">0h</text>
+        <text x="307" y="320" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">20h</text>
+        <text x="479" y="320" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#1E3A8A">45h</text>
+        <text x="650" y="320" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#4B5563">70h</text>
+
+        <!-- Legend note inside bottom margin -->
+        <text x="16" y="362" font-size="13" fill="#4B5563">※調査後の打合せでは「調整しないと60時間近くになるスタッフもいた」との発言もあり、早期のシステム表示切替が不可欠。</text>
+      </svg>
+      <figcaption>勤怠データの表示切替による残業管理モデル。調査時のヒアリング内容および中小企業の月60時間超50%割増基準（令和5年4月施行）に基づき整理。</figcaption>
+    </figure>
+
+    <div class="grid-12">
+      <div class="span-7">
+        <h3>実務で実装すべき5つの是正ステップ</h3>
+        <ol class="step-list">
+          <li><strong>生打刻の保持と残業表示の有効化</strong>：勤怠システムの設定を見直し、打刻時刻を消去せず実労働時間と残業時間がそのまま表示される状態にする。</li>
+          <li><strong>打刻修正の証跡管理ルール策定</strong>：帰宅後打刻や打刻漏れを修正する際の「理由・承認者・修正前後の時刻」を必ず記録に残す運用を定める（社労士側からはLINE公式アカウント等を活用し、修正申請を一元管理する案も提示されている）。</li>
+          <li><strong>月次モニタリングと上限アラート</strong>：毎月、固定残業時間や36協定の上限（45時間）に近づいた時点で管理者へ通知し、シフト調整できる仕組みを設ける。</li>
+          <li><strong>実労働時間と賃金台帳の照合</strong>：各従業員の実残業時間と賃金台帳上の時間・手当を突き合わせ、固定残業超過分の支払い漏れがないか確認する。</li>
+          <li><strong>暫定確認手順の設置</strong>：システム設定変更に時間を要する場合は、勤怠生データから手動で残業時間を集計する担当者と定期確認手順を暫定的に定める。</li>
+        </ol>
+      </div>
+      <div class="span-5 col-rule">
+        <h3>36協定の本社一括届出に関する確認</h3>
+        <p>
+          調査中、36協定は本社で一括提出していることが確認されましたが、今回の対象である<strong>青木島事業場が提出明細に正しく含まれているか</strong>を即座に確認する必要があります。
+        </p>
+        <p>
+          社内担当者からチャットワーク経由で一括届出の明細（まずは本則分）を取り寄せ、監督署への報告資料とあわせて整合性を確認する手筈となっています。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Contracts & Wage Regulations -->
+  <section class="sec">
+    <h2>歩合給の実態と法改正事項を書面へ完全に反映する</h2>
+    <p class="measure">
+      美容室の実務では「フリー売上30%・指名売上40%・物販歩合」という歩合給と、規定材料比率を下回った浮き分を支給する「材料手当」が運用されています。しかし現行の労働条件通知書や就業規則には歩合の計算方法が存在せず、契約書では基本給20万円＋技術手当とされているにもかかわらず賃金台帳では歩合給のみで支給されているケースが監督官から指摘されました。あわせて、法定の時間外手当算定式と2024年法改正による「変更の範囲」の追記も必須です。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>改訂項目</th>
+            <th>現行書面の状態（指摘内容）</th>
+            <th>改訂時に明記すべき必須内容</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>歩合給の対象・割合・計算式</td>
+            <td>労働条件通知書・就業規則ともに計算ルールの記載がなく、歩合制度が存在しないかのような書面になっている。</td>
+            <td>フリー売上<span class="mono">30%</span>、指名売上<span class="mono">40%</span>、物販歩合（具体的な支給率を確定）の対象と計算方法を明記。将来的な率の変更を見据え、<strong>別紙「歩合規則」</strong>として分離し、通知書・就業規則から参照する形式が合理的。</td>
+          </tr>
+          <tr>
+            <td>歩合給と基本給（固定給）の関係</td>
+            <td>歩合が基本給を上回る場合・下回る場合の処理が規定上不明確。両方支給されるのか高い方のみか判別不能。</td>
+            <td>「歩合給が基本給（固定給）を上回る場合は歩合給を支給し、下回る場合は固定給を保障する（重複支給なし）」といった実態通りの支給基準を明文化。</td>
+          </tr>
+          <tr>
+            <td>材料手当の支給条件</td>
+            <td>実態として規定の材料比率を下回った分を支給しているが、規定上の定義が不足。</td>
+            <td>基準となる材料比率と、それを下回った（浮いた）分の算定・支給ルールを賃金規程へ明記。</td>
+          </tr>
+          <tr>
+            <td>時間外労働手当の計算方法</td>
+            <td>計算式の記載が不足。特に月60時間超の50%割増（令和5年4月〜中小企業適用）の区分が未反映。</td>
+            <td>「月平均所定労働時間」を分母とし、除外手当を除いた賃金総額から算出する計算式、および<strong>60時間以下25%・60時間超50%</strong>の割増区分を賃金規程・通知書へ明記。</td>
+          </tr>
+          <tr>
+            <td>業務・就業場所の変更範囲</td>
+            <td>「将来的に変更する場合あり」とのみ記載されており、具体的な範囲が示されていない。</td>
+            <td>2024年4月法改正の明示義務に対応し、雇入れ直後の業務・就業場所に加え、「会社の定める業務」「会社の定める店舗・事業所」など具体的な変更の範囲を追記。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Full-Bleed Band for Store Operations -->
+  <section class="full-band">
+    <div class="grid-12">
+      <div class="span-5">
+        <h2>一斉休憩の適用除外を活かし、シフト上で「完全な自由時間」を区切る</h2>
+        <p>
+          人手不足や飛び込み客への対応が避けられない美容室の現場では、「休憩中だが電話に出てしまう」「予約のない空き時間が休憩なのか待機なのか曖昧」という状態が常態化しがちです。
+        </p>
+      </div>
+      <div class="span-7">
+        <h3>休憩時間の確保：手待ち時間認定を防ぐ運用</h3>
+        <p>
+          監督官からは、休憩時間中に急な来店や電話への対応が求められる状態は<strong>「手待ち時間（労働時間）」</strong>と判断され、休憩未取得の法違反となるリスクがあると明確に指摘されました。一方で、美容室は労働基準法上の<strong>「一斉休憩の適用除外業種」</strong>であり、スタッフ交代での休憩取得が認められています。
+        </p>
+        <ul class="clean-list">
+          <li><strong>シフト作成時の事前組み込み</strong>：予約管理システム頼みで空いた時間に休むのではなく、シフト編成の段階で各スタッフの休憩時間帯をあらかじめ確定させる。</li>
+          <li><strong>完全離脱ルールの徹底</strong>：休憩時間帯は急な予約・飛び込み客・電話に一切対応しない（可能であれば店舗外へ出る等）ルールを店舗管理者から現場へ周知徹底する。</li>
+        </ul>
+
+        <h3 style="margin-top: 28px;">技術練習の扱い：今後の自主練習への留意点</h3>
+        <p>
+          今回の調査では、練習はアシスタントに限り勤務時間内（始業時間内）に行っており、時間外の強制教育はないため問題なしと確認されました。ただし今後、従業員が自主的に勤務時間外の練習を希望するケースが生じた場合は、<strong>「本人の自発的な申し出を基本とし、強制性・業務指示性を一切排除して任意性を担保する」</strong>運用とするよう監督官から助言がありました。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Action Plan & Reporting Protocol -->
+  <section class="sec" style="border-top: none; margin-top: 24px;">
+    <h2>指導文書受領から是正報告提出までの7つの実行項目</h2>
+    <p class="measure">
+      監督署からは、連絡用メールアドレスでのテスト送受信完了後に正式な指導文書が送付されます。期限は指導文書受領時に確定するため、待たずに着手できる勤怠データ抽出・36協定明細確認・書面改訂案の作成を並行して進めることが重要です。
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>対応事項</th>
+            <th>主担当</th>
+            <th>確認・提出物</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num-cell">01</td>
+            <td>監督署とのメール連絡疎通確認（テストメール送受信）および指導文書の受領</td>
+            <td>事業者・社労士・監督署</td>
+            <td>指導文書（是正勧告書・指導票）</td>
+          </tr>
+          <tr>
+            <td class="num-cell">02</td>
+            <td>本社一括提出済み36協定の明細（青木島事業場分を含む）の確認・共有</td>
+            <td>社内担当者・社労士</td>
+            <td>36協定届出明細（チャットワーク共有）</td>
+          </tr>
+          <tr>
+            <td class="num-cell">03</td>
+            <td>勤務表・賃金台帳・勤怠システムデータ（残業時間が表示される状態）の抽出と送付</td>
+            <td>事業者・勤怠担当者</td>
+            <td>残業表示済み勤務表・賃金台帳データ</td>
+          </tr>
+          <tr>
+            <td class="num-cell">04</td>
+            <td>勤怠システム設定の見直し（生打刻保持・残業表示）および固定残業超過・36上限の照合</td>
+            <td>事業者・勤怠担当者</td>
+            <td>システム設定変更・月次照合記録・超過精算確認</td>
+          </tr>
+          <tr>
+            <td class="num-cell">05</td>
+            <td>労働条件通知書・就業規則・賃金規程の改訂（歩合規則別紙化・割増計算式・変更範囲追記）と再交付</td>
+            <td>事業者・社労士</td>
+            <td>改訂版 労働条件通知書・就業規則／別紙歩合規則</td>
+          </tr>
+          <tr>
+            <td class="num-cell">06</td>
+            <td>交代制休憩の事前シフト設定と「休憩中の電話・接客禁止」ルールの現場周知</td>
+            <td>店舗管理者</td>
+            <td>休憩時間明記シフト表・現場周知記録</td>
+          </tr>
+          <tr>
+            <td class="num-cell">07</td>
+            <td>指導番号ごとの改善内容整理および客観的根拠資料を添付した改善報告書の提出</td>
+            <td>事業者・社労士</td>
+            <td>是正・改善報告書一式（改訂通知書の写し等添付）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-quote">
+      <p>改善報告は「指導番号ごと」にいつ・何を直したかを明記し、改訂後の労働条件通知書の写しなど客観的な根拠資料を必ず添付する。</p>
+      <p class="callout-sub">報告書自体は監督署の指定フォーマット以外でも提出可能。ただし口頭や文章だけの報告ではなく、実態の改善を第三者が検証できる書面・データの添付が必須条件とされています。</p>
+    </div>
+  </section>
+
+</body>
+</html>
